@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2384" height="620" viewBox="-14 -14 1192 310" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect x="-14" y="-14" width="1192" height="310" fill="#ffffff"/>
+<rect x="0" y="6" width="14" height="14" rx="3" fill="#2a78d6"/><text x="20" y="18" font-size="14" fill="#52514e">1단 기출</text>
+<rect x="103.0" y="6" width="14" height="14" rx="3" fill="#eb6834"/><text x="123.0" y="18" font-size="14" fill="#52514e">2단 바꿔 쓴 기출</text>
+<rect x="263.0" y="6" width="14" height="14" rx="3" fill="#1baf7a"/><text x="283.0" y="18" font-size="14" fill="#52514e">3단 다른 측면</text>
+<text x="1164" y="18" font-size="13" fill="#898781" text-anchor="end">막대 = 빈 노트 대비 정답률 향상(%p) · 가로선 = 95% 구간</text>
+<text x="0.0" y="58" font-size="18" font-weight="700" fill="#0b0b0b">기출을 봄 (처치 없음)</text>
+<text x="0.0" y="82" font-size="14" fill="#52514e">O = Δ1 − Δ3 = <tspan font-weight="700" fill="#0b0b0b">+19.6%p</tspan> [−3.7, +43.1]</text>
+<line x1="135.3" x2="135.3" y1="98" y2="230" stroke="#c3c2b7" stroke-width="1"/>
+<text x="135.3" y="248" font-size="12" fill="#898781" text-anchor="middle">0</text>
+<line x1="191.8" x2="191.8" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="191.8" y="248" font-size="12" fill="#898781" text-anchor="middle">20</text>
+<line x1="248.2" x2="248.2" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="248.2" y="248" font-size="12" fill="#898781" text-anchor="middle">40</text>
+<line x1="304.7" x2="304.7" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="304.7" y="248" font-size="12" fill="#898781" text-anchor="middle">60</text>
+<text x="114.0" y="125.0" font-size="14" fill="#52514e" text-anchor="end">1단 기출</text>
+<path d="M135.3,109.0 H214.9 Q218.9,109.0 218.9,113.0 V127.0 Q218.9,131.0 214.9,131.0 H135.3 Z" fill="#2a78d6"/>
+<path d="M166.7,120.0 H276.4 M166.7,115.0 V125.0 M276.4,115.0 V125.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="366.6666666666667" y="125.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+29.6</text>
+<text x="114.0" y="169.0" font-size="14" fill="#52514e" text-anchor="end">2단 바꿔 씀</text>
+<path d="M135.3,153.0 H183.6 Q187.6,153.0 187.6,157.0 V171.0 Q187.6,175.0 183.6,175.0 H135.3 Z" fill="#eb6834"/>
+<path d="M140.5,164.0 H239.9 M140.5,159.0 V169.0 M239.9,159.0 V169.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="366.6666666666667" y="169.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+18.5</text>
+<text x="114.0" y="213.0" font-size="14" fill="#52514e" text-anchor="end">3단 다른 측면</text>
+<path d="M135.3,197.0 H159.5 Q163.5,197.0 163.5,201.0 V215.0 Q163.5,219.0 159.5,219.0 H135.3 Z" fill="#1baf7a"/>
+<path d="M130.6,208.0 H201.2 M130.6,203.0 V213.0 M201.2,203.0 V213.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="366.6666666666667" y="213.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+10.0</text>
+<text x="398.6666666666667" y="58" font-size="18" font-weight="700" fill="#0b0b0b">기출 + 반례</text>
+<text x="398.6666666666667" y="82" font-size="14" fill="#52514e">O = Δ1 − Δ3 = <tspan font-weight="700" fill="#0b0b0b">+14.6%p</tspan> [−8.2, +37.8]</text>
+<line x1="534.0" x2="534.0" y1="98" y2="230" stroke="#c3c2b7" stroke-width="1"/>
+<text x="534.0" y="248" font-size="12" fill="#898781" text-anchor="middle">0</text>
+<line x1="590.4" x2="590.4" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="590.4" y="248" font-size="12" fill="#898781" text-anchor="middle">20</text>
+<line x1="646.9" x2="646.9" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="646.9" y="248" font-size="12" fill="#898781" text-anchor="middle">40</text>
+<line x1="703.3" x2="703.3" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="703.3" y="248" font-size="12" fill="#898781" text-anchor="middle">60</text>
+<text x="512.6666666666667" y="125.0" font-size="14" fill="#52514e" text-anchor="end">1단 기출</text>
+<path d="M534.0,109.0 H613.6 Q617.6,109.0 617.6,113.0 V127.0 Q617.6,131.0 613.6,131.0 H534.0 Z" fill="#2a78d6"/>
+<path d="M565.3,120.0 H675.1 M565.3,115.0 V125.0 M675.1,115.0 V125.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="765.3333333333334" y="125.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+29.6</text>
+<text x="512.6666666666667" y="169.0" font-size="14" fill="#52514e" text-anchor="end">2단 바꿔 씀</text>
+<path d="M534.0,153.0 H582.2 Q586.2,153.0 586.2,157.0 V171.0 Q586.2,175.0 582.2,175.0 H534.0 Z" fill="#eb6834"/>
+<path d="M539.2,164.0 H638.5 M539.2,159.0 V169.0 M638.5,159.0 V169.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="765.3333333333334" y="169.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+18.5</text>
+<text x="512.6666666666667" y="213.0" font-size="14" fill="#52514e" text-anchor="end">3단 다른 측면</text>
+<path d="M534.0,197.0 H572.3 Q576.3,197.0 576.3,201.0 V215.0 Q576.3,219.0 572.3,219.0 H534.0 Z" fill="#1baf7a"/>
+<path d="M543.4,208.0 H613.9 M543.4,203.0 V213.0 M613.9,203.0 V213.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="765.3333333333334" y="213.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+15.0</text>
+<text x="797.3333333333334" y="58" font-size="18" font-weight="700" fill="#0b0b0b">기출 + 고쳐 쓰기 (대조)</text>
+<text x="797.3333333333334" y="82" font-size="14" fill="#52514e">O = Δ1 − Δ3 = <tspan font-weight="700" fill="#0b0b0b">+11.3%p</tspan> [−12.8, +35.7]</text>
+<line x1="932.6" x2="932.6" y1="98" y2="230" stroke="#c3c2b7" stroke-width="1"/>
+<text x="932.6" y="248" font-size="12" fill="#898781" text-anchor="middle">0</text>
+<line x1="989.1" x2="989.1" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="989.1" y="248" font-size="12" fill="#898781" text-anchor="middle">20</text>
+<line x1="1045.5" x2="1045.5" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="1045.5" y="248" font-size="12" fill="#898781" text-anchor="middle">40</text>
+<line x1="1102.0" x2="1102.0" y1="98" y2="230" stroke="#e1e0d9" stroke-width="1"/>
+<text x="1102.0" y="248" font-size="12" fill="#898781" text-anchor="middle">60</text>
+<text x="911.3333333333334" y="125.0" font-size="14" fill="#52514e" text-anchor="end">1단 기출</text>
+<path d="M932.6,109.0 H1012.3 Q1016.3,109.0 1016.3,113.0 V127.0 Q1016.3,131.0 1012.3,131.0 H932.6 Z" fill="#2a78d6"/>
+<path d="M964.0,120.0 H1073.8 M964.0,115.0 V125.0 M1073.8,115.0 V125.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="1164.0" y="125.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+29.6</text>
+<text x="911.3333333333334" y="169.0" font-size="14" fill="#52514e" text-anchor="end">2단 바꿔 씀</text>
+<path d="M932.6,153.0 H980.9 Q984.9,153.0 984.9,157.0 V171.0 Q984.9,175.0 980.9,175.0 H932.6 Z" fill="#eb6834"/>
+<path d="M937.8,164.0 H1037.2 M937.8,159.0 V169.0 M1037.2,159.0 V169.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="1164.0" y="169.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+18.5</text>
+<text x="911.3333333333334" y="213.0" font-size="14" fill="#52514e" text-anchor="end">3단 다른 측면</text>
+<path d="M932.6,197.0 H980.4 Q984.4,197.0 984.4,201.0 V215.0 Q984.4,219.0 980.4,219.0 H932.6 Z" fill="#1baf7a"/>
+<path d="M946.7,208.0 H1026.7 M946.7,203.0 V213.0 M1026.7,203.0 V213.0" stroke="#0b0b0b" stroke-width="1.5" fill="none"/>
+<text x="1164.0" y="213.0" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="end">+18.3</text>
+<text x="0" y="274" font-size="12" fill="#898781">9주차 · 문항 18 / 18 / 20 · 문항당 3회 · 3라운드 뒤 · 2026-11-25 · 동결 커밋 f3f9e76</text>
+</svg>

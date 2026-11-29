@@ -1,9 +1,11 @@
 """deck.json → deck.html (1280×720 슬라이드 12장, 인쇄용). Playwright 로 PDF 출력."""
 import html, json
 from pathlib import Path
-D = Path(__file__).parent
-deck = json.loads((D / "deck.json").read_text(encoding="utf-8"))
 import os
+D = Path(__file__).parent
+# DECK_SRC 로 다른 덱 파일을 고른다 (기본 deck.json → deck.html, deck_final.json → deck_final.html)
+SRC = os.environ.get("DECK_SRC", "deck.json")
+deck = json.loads((D / SRC).read_text(encoding="utf-8"))
 SKIP = [k for k in os.environ.get("DECK_SKIP", "").split("|") if k]
 deck["slides"] = [s for s in deck["slides"] if not any((s.get("title") or "").startswith(k) for k in SKIP)]
 e = html.escape
@@ -24,12 +26,20 @@ for i, s in enumerate(deck["slides"], 1):
     if k == "statement":
         body = f'<p class="lead">{e(s["lead"])}</p><p class="sublead">{e(s["sub"])}</p><div class="formula-row"><div class="formula">{e(s["formula"])}</div><div class="fnote">{e(s["formula_note"])}</div></div>' + bl(s["bullets"], "bl small")
     elif k == "bullets":
-        body = bl(s["bullets"]) + foot(s.get("foot"))
+        body = bl(s["bullets"], "bl big" if s.get("big") else "bl") + foot(s.get("foot"))
     elif k == "two-col":
-        body = f'<div class="cols"><div class="col"><h3 class="b">{e(s["left_title"])}</h3>{bl(s["left"],"bl small")}</div><div class="col"><h3 class="p">{e(s["right_title"])}</h3>{bl(s["right"],"bl small")}</div></div>' + foot(s.get("foot"))
+        cc = "bl mid" if s.get("big") else "bl small"
+        body = f'<div class="cols"><div class="col"><h3 class="b">{e(s["left_title"])}</h3>{bl(s["left"],cc)}</div><div class="col"><h3 class="p">{e(s["right_title"])}</h3>{bl(s["right"],cc)}</div></div>' + foot(s.get("foot"))
     elif k == "table":
         rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in s["rows"])
-        body = f'<table><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in s["header"])}</tr></thead><tbody>{rows}</tbody></table>' + foot(s.get("foot"))
+        # "big": 줄 수가 적은 표는 글자를 키운다
+        body = f'<table{" class=big" if s.get("big") else ""}><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in s["header"])}</tr></thead><tbody>{rows}</tbody></table>' + foot(s.get("foot"))
+    elif k == "result":
+        # 결과 한 장: 위에 수치 표, 아래에 그림, 맨 아래 판정 문구. 그림 높이는 표의 줄 수만큼 줄인다
+        rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in s["rows"])
+        avail = 470 - 38 * (len(s["rows"]) + 1)
+        body = (f'<div class="result"><table><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in s["header"])}</tr></thead><tbody>{rows}</tbody></table>'
+                f'<div class="cap">{e(s.get("caption", ""))}</div><img class="imgr" style="max-height:{avail}px" src="{e(s["image"])}"></div>') + foot(s.get("foot"))
     elif k == "diagram":
         boxes = "".join(f'<div class="box c{j}"><div class="bt">{e(b[0])}</div><div class="bb">{e(b[1]).replace(chr(10),"<br>")}</div></div>' + ('<div class="arr">→</div>' if j < len(s["boxes"]) - 1 else "") for j, b in enumerate(s["boxes"]))
         body = f'<div class="diagram">{boxes}</div>' + foot(s.get("foot"))
@@ -43,7 +53,7 @@ CSS = """
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; } html, body { margin: 0; background: #fff; }
 body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #16202e; }
-.slide { width: 1280px; height: 720px; padding: 44px 58px 40px; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+.slide { width: 1280px; height: 720px; padding: 44px 58px 40px; position: relative; page-break-after: always; break-after: page; overflow: hidden; word-break: keep-all; }
 .slide.dark { background: #16202e; color: #fff; }
 .slide.dark::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 100%; background: #2d5bff; }
 h2 { font-size: 30px; margin: 0 0 22px; padding-left: 18px; border-left: 10px solid #2d5bff; line-height: 1.25; }
@@ -68,6 +78,12 @@ td { border: 1px solid #d9dfe8; padding: 8px 12px; vertical-align: top; } td:fir
 .imgs .cap { font-size: 12px; color: #5b6b7f; } .side { flex: 1; display: flex; flex-direction: column; gap: 14px; } .side .img2 { width: 100%; max-height: 265px; object-fit: contain; object-position: left top; border: 1px solid #d9dfe8; border-radius: 10px; }
 .wide ul.two { columns: 2; column-gap: 40px; } .wide ul.two li { break-inside: avoid; } .wide .imgw { width: 100%; max-height: 330px; object-fit: contain; object-position: left top; border: 1px solid #d9dfe8; border-radius: 10px; margin-top: 8px; } .wide .cap { font-size: 12px; color: #5b6b7f; margin-top: 4px; }
 .chrome { position: absolute; left: 58px; right: 58px; bottom: 18px; display: flex; justify-content: space-between; font-size: 11px; color: #5b6b7f; }
+ul.bl.big { font-size: 23px; } ul.bl.big li { margin: 0 0 26px; }
+ul.bl.mid { font-size: 19px; } ul.bl.mid li { margin: 0 0 15px; }
+table.big { font-size: 19px; } table.big td, table.big th { padding: 14px 16px; } table.big td:first-child { white-space: normal; }
+.result table { font-size: 17px; } .result td, .result th { text-align: center; } .result td:first-child, .result th:first-child { text-align: left; }
+.result .cap { font-size: 12px; color: #5b6b7f; margin: 6px 0 8px; } .result .imgr { display: block; max-width: 100%; margin: 0 auto; border: 1px solid #d9dfe8; border-radius: 10px; }
 """
-(D / "deck.html").write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{e(deck["title"])}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><style>{CSS}</style></head><body>{"".join(parts)}</body></html>', encoding="utf-8")
-print("deck.html", len(parts), "slides")
+OUT = Path(SRC).stem + ".html"
+(D / OUT).write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{e(deck["title"])}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><style>{CSS}</style></head><body>{"".join(parts)}</body></html>', encoding="utf-8")
+print(OUT, len(parts), "slides")

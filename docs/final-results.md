@@ -125,6 +125,27 @@
 - **탐색 실행과 확정 실행을 나눴다.** 프롬프트는 기출만으로 다듬고, 평가 문항은 동결 뒤에 처음 풀었다. 실험 2 의 탐색 실행에서 "고쳐 쓰기가 전부 버려져 처치가 작동하지 않는" 문제를 평가 문항을 보기 전에 찾았다.
 - **코드가 약속을 강제한다.** 커밋되지 않은 변경이 있거나 문항 집합의 해시가 다르면 확정 실행이 시작되지 않고, 리포트가 이미 있으면 다시 돌릴 수 없다.
 
+## 9-0. 최종 발표 자료 (2026-11-29 제작)
+
+이 문서의 내용으로 최종 발표 덱을 만들었다. 원고는 `submission/deck_final.json` 하나이고 나머지는 거기서 만들어진다.
+
+| 파일 | 내용 |
+|---|---|
+| `submission/final/Team14.pptx`, `Team14.pdf`, `Team14.zip` | 제출본 15장 (Q&A 메모 제외). PPTX 에는 발표자 노트가 들어 있다 |
+| `submission/final/Team14_with_qa.pptx` | 발표자용 16장 (예상 질문 6개 포함) |
+| `submission/script_final.md` | 슬라이드별 대본 (발표자 노트와 같다) |
+| `submission/img/final_delta_exp{1,2}.png` | 실험 1·2 그림. `build_figs.py` 가 리포트에서 직접 그린다 |
+
+다시 만드는 법 (저장소 루트에서):
+
+```bash
+python submission/build_figs.py                                   # 리포트 → 그림(SVG). PNG 는 브라우저로 열어 캡처
+DECK_SRC=deck_final.json python submission/build_html.py          # → submission/deck_final.html (브라우저 인쇄로 PDF)
+DECK_SRC=deck_final.json DECK_SKIP=Q node submission/build_pptx.js  # → submission/final/Team14.pptx (Q&A 제외)
+```
+
+중간발표 덱(`deck.json`, `Team14_mid.*`)은 그대로 두었다.
+
 ## 9. 슬라이드 구성 제안 (5장 안팎)
 
 1. **피드백과 질문** — 교수님 피드백 두 가지 → "오버피팅을 전이로 쪼개고, 반례로 줄여 본다"

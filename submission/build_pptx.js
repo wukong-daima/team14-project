@@ -3,12 +3,13 @@ const fs = require("fs");
 const path = require("path");
 const PptxGenJS = require("pptxgenjs");
 
-const deck = JSON.parse(fs.readFileSync(path.join(__dirname, "deck.json"), "utf8"));
+// DECK_SRC 로 다른 덱 파일을 고른다 (기본 deck.json = 중간발표판, deck_final.json = 최종발표판)
+const deck = JSON.parse(fs.readFileSync(path.join(__dirname, process.env.DECK_SRC || "deck.json"), "utf8"));
 // DECK_SKIP="Q&A|부록" 처럼 제목 접두사로 슬라이드 제외(제출본에서 Q&A 제거용), DECK_OUT 으로 출력명 지정
 const SKIP = (process.env.DECK_SKIP || "").split("|").filter(Boolean);
 deck.slides = deck.slides.filter((s) => !SKIP.some((k) => (s.title || "").startsWith(k)));
 const C = { ink: "16202E", muted: "5B6B7F", line: "D9DFE8", blue: "2D5BFF", blueSoft: "E6ECFF", orange: "FF8A3D", purple: "7B4DFF", purpleSoft: "F0EAFF", bg: "F7F8FB", white: "FFFFFF", green: "1F9D6A" };
-const FONT = "Apple SD Gothic Neo"; // Windows 에서는 맑은 고딕으로 자동 대체됨
+const FONT = process.env.DECK_FONT || "Apple SD Gothic Neo"; // Windows 에서는 맑은 고딕으로 자동 대체됨. DECK_FONT 는 변환 확인용
 const pptx = new PptxGenJS();
 pptx.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
 pptx.author = "Team14"; pptx.title = deck.title; pptx.lang = "ko-KR";
@@ -62,21 +63,43 @@ deck.slides.forEach((s, i) => {
     slide.addText(s.formula_note, { x: M + 5.4, y: 3.6, w: 6.5, h: 1.3, fontFace: FONT, fontSize: 15, color: C.muted, valign: "middle" });
     slide.addText(bulletRuns(s.bullets, 14), { x: M, y: 5.15, w: W - 2 * M, h: 1.1, fontFace: FONT, color: C.ink, paraSpaceAfter: 6 });
   } else if (s.kind === "bullets") {
-    slide.addText(bulletRuns(s.bullets, 16), { x: M, y: 1.5, w: W - 2 * M, h: 4.4, fontFace: FONT, valign: "top", paraSpaceAfter: 12 });
+    slide.addText(bulletRuns(s.bullets, s.big ? 18 : 16), { x: M, y: 1.5, w: W - 2 * M, h: 4.4, fontFace: FONT, valign: "top", paraSpaceAfter: s.big ? 16 : 12 });
     foot(slide, s.foot);
   } else if (s.kind === "two-col") {
     const cw = (W - 2 * M - 0.4) / 2;
     [["left", M], ["right", M + cw + 0.4]].forEach(([k, x]) => {
       slide.addShape(pptx.ShapeType.roundRect, { x, y: 1.45, w: cw, h: 4.55, fill: { color: C.bg }, line: { color: C.line, width: 0.5 }, rectRadius: 0.08 });
       slide.addText(s[k + "_title"], { x: x + 0.2, y: 1.55, w: cw - 0.4, h: 0.45, fontFace: FONT, fontSize: 15, bold: true, color: k === "left" ? C.blue : C.purple });
-      slide.addText(bulletRuns(s[k], 13), { x: x + 0.2, y: 2.05, w: cw - 0.4, h: 3.85, fontFace: FONT, valign: "top", paraSpaceAfter: 8 });
+      slide.addText(bulletRuns(s[k], s.big ? 15 : 13), { x: x + 0.2, y: 2.05, w: cw - 0.4, h: 3.85, fontFace: FONT, valign: "top", paraSpaceAfter: s.big ? 10 : 8 });
     });
     foot(slide, s.foot);
   } else if (s.kind === "table") {
-    const rows = [s.header.map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.blue }, fontFace: FONT, fontSize: 13 } }))]
-      .concat(s.rows.map((r) => r.map((c, j) => ({ text: c, options: { fontFace: FONT, fontSize: 12, color: C.ink, bold: j === 0, fill: { color: j === 0 ? C.bg : C.white } } }))));
-    const colW = s.header.length === 2 ? [2.4, W - 2 * M - 2.4] : [2.2, W - 2 * M - 2.2 - 1.8, 1.8];
-    slide.addTable(rows, { x: M, y: 1.45, w: W - 2 * M, colW, border: { type: "solid", color: C.line, pt: 0.5 }, rowH: 0.42, valign: "middle" });
+    // "big": 줄 수가 적은 표는 글자와 줄 높이를 키운다
+    const fs0 = s.big ? 15 : 13, fs1 = s.big ? 14 : 12;
+    const rows = [s.header.map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.blue }, fontFace: FONT, fontSize: fs0 } }))]
+      .concat(s.rows.map((r) => r.map((c, j) => ({ text: c, options: { fontFace: FONT, fontSize: fs1, color: C.ink, bold: j === 0, fill: { color: j === 0 ? C.bg : C.white } } }))));
+    // 열 너비: 덱에 colW 가 있으면 그것을, 없으면 2열·3열은 예전 값, 그 이상은 첫 열 2.2 + 나머지 균등
+    const nc = s.header.length;
+    const colW = s.colW || (nc === 2 ? [2.4, W - 2 * M - 2.4] : nc === 3 ? [2.2, W - 2 * M - 2.2 - 1.8, 1.8] : [2.2].concat(Array(nc - 1).fill((W - 2 * M - 2.2) / (nc - 1))));
+    slide.addTable(rows, { x: M, y: 1.45, w: W - 2 * M, colW, border: { type: "solid", color: C.line, pt: 0.5 }, rowH: s.big ? 0.6 : 0.42, valign: "middle" });
+    foot(slide, s.foot);
+  } else if (s.kind === "result") {
+    // 결과 한 장: 위에 수치 표, 아래에 그림(비율 유지), 맨 아래 판정 문구
+    const nc = s.header.length, firstW = 2.6;
+    const colW = s.colW || [firstW].concat(Array(nc - 1).fill((W - 2 * M - firstW) / (nc - 1)));
+    const rows = [s.header.map((h, j) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.blue }, fontFace: FONT, fontSize: 13, align: j === 0 ? "left" : "center" } }))]
+      .concat(s.rows.map((r) => r.map((c, j) => ({ text: c, options: { fontFace: FONT, fontSize: 13, color: C.ink, bold: j === 0, align: j === 0 ? "left" : "center", fill: { color: j === 0 ? C.bg : C.white } } }))));
+    const rowH = 0.44, ty = 1.4;
+    slide.addTable(rows, { x: M, y: ty, w: W - 2 * M, colW, border: { type: "solid", color: C.line, pt: 0.5 }, rowH, valign: "middle" });
+    const tEnd = ty + rowH * (s.rows.length + 1);
+    if (s.caption) slide.addText(s.caption, { x: M, y: tEnd + 0.04, w: W - 2 * M, h: 0.3, fontFace: FONT, fontSize: 10, color: C.muted });
+    const img = path.join(__dirname, s.image);
+    if (fs.existsSync(img)) {
+      const b = fs.readFileSync(img), pw = b.readUInt32BE(16), ph = b.readUInt32BE(20); // PNG 머리에서 가로·세로 픽셀
+      const boxW = W - 2 * M, boxY = tEnd + 0.42, boxH = (H - 1.35) - boxY;
+      const k = Math.min(boxW / pw, boxH / ph), iw = pw * k, ih = ph * k;
+      slide.addImage({ path: img, x: M + (boxW - iw) / 2, y: boxY, w: iw, h: ih });
+    }
     foot(slide, s.foot);
   } else if (s.kind === "diagram") {
     const n4 = s.boxes.length, gap = 0.45, bw = (W - 2 * M - gap * (n4 - 1)) / n4, by = 1.9, bh = 3.4;
@@ -104,5 +127,7 @@ deck.slides.forEach((s, i) => {
     if (s.caption) slide.addText(s.caption, { x: M, y: 1.45 + imgH + 0.05, w: imgW, h: 0.3, fontFace: FONT, fontSize: 9, color: C.muted });
   }
 });
-// 출력 파일명은 deck.json 의 "output" (없으면 Team14). 중간발표는 Team14_mid.
-pptx.writeFile({ fileName: path.join(__dirname, (process.env.DECK_OUT || deck.output || "Team14") + ".pptx") }).then((f) => console.log("wrote", f));
+// 출력 파일명은 덱의 "output" (없으면 Team14). 중간발표는 Team14_mid, 최종발표는 final/Team14 (하위 폴더 가능).
+const outFile = path.join(__dirname, (process.env.DECK_OUT || deck.output || "Team14") + ".pptx");
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
+pptx.writeFile({ fileName: outFile }).then((f) => console.log("wrote", f, deck.slides.length, "slides"));
